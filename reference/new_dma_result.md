@@ -63,6 +63,17 @@ new_dma_result(
 
   The estimated effect type.
 
+- d0:
+
+  Shift function applied under the control regime, as passed to
+  [`dma()`](https://xiangao.github.io/dma/reference/dma.md). Stored so a
+  counterfactual can be re-formed from the result.
+
+- d1:
+
+  Shift function applied under the treated regime, as passed to
+  [`dma()`](https://xiangao.github.io/dma/reference/dma.md).
+
 ## Value
 
 An object of class `dma_result`.

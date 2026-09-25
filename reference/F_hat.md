@@ -3,7 +3,8 @@
 For a fitted `dma_result` and a grid of y-values, computes the
 distributional analog \\F\_{a,a'}(y) = P(Y(a, M(a')) \le y)\\ along with
 pointwise standard errors and confidence intervals derived from the
-y-indexed efficient influence function (see companion paper, 5.1).
+y-indexed efficient influence function (see companion paper, Section
+5.1).
 
 ## Usage
 
