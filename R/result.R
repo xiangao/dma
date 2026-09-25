@@ -10,6 +10,10 @@
 #' @param data Data frame used for estimation.
 #' @param call The matched call.
 #' @param effect The estimated effect type.
+#' @param d0 Shift function applied under the control regime, as passed to
+#'   \code{dma()}. Stored so a counterfactual can be re-formed from the result.
+#' @param d1 Shift function applied under the treated regime, as passed to
+#'   \code{dma()}.
 #'
 #' @return An object of class \code{dma_result}.
 new_dma_result <- function(estimates, outcome_reg, alpha_n, alpha_r,

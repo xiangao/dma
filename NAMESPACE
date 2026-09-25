@@ -9,19 +9,25 @@ export(plot_counterfactual_density)
 export(sequential_module)
 export(tidy.dma_result)
 if (getRversion() < "4.3.0") importFrom("S7", "@")
-importFrom(checkmate,`%??%`)
-importFrom(checkmate,assert_data_frame)
-importFrom(checkmate,assert_function)
-importFrom(checkmate,assert_numeric)
-importFrom(cli,cli_div)
-importFrom(cli,cli_end)
-importFrom(cli,cli_h3)
-importFrom(cli,cli_rule)
-importFrom(stats,dist)
-importFrom(stats,model.matrix)
-importFrom(stats,na.omit)
-importFrom(stats,predict)
-importFrom(stats,qnorm)
-importFrom(stats,setNames)
-importFrom(stats,var)
-importFrom(stats,weighted.mean)
+importFrom(checkmate,
+  `%??%`,
+  assert_data_frame,
+  assert_function,
+  assert_numeric
+)
+importFrom(cli,
+  cli_div,
+  cli_end,
+  cli_h3,
+  cli_rule
+)
+importFrom(stats,
+  dist,
+  model.matrix,
+  na.omit,
+  predict,
+  qnorm,
+  setNames,
+  var,
+  weighted.mean
+)

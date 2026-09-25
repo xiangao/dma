@@ -39,6 +39,12 @@ new_dma_result(
 \item{call}{The matched call.}
 
 \item{effect}{The estimated effect type.}
+
+\item{d0}{Shift function applied under the control regime, as passed to
+\code{dma()}. Stored so a counterfactual can be re-formed from the result.}
+
+\item{d1}{Shift function applied under the treated regime, as passed to
+\code{dma()}.}
 }
 \value{
 An object of class \code{dma_result}.

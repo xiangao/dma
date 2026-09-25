@@ -3,7 +3,7 @@
 #' For a fitted \code{dma_result} and a grid of y-values, computes the
 #' distributional analog \eqn{F_{a,a'}(y) = P(Y(a, M(a')) \le y)} along with
 #' pointwise standard errors and confidence intervals derived from the
-#' y-indexed efficient influence function (see companion paper, \S5.1).
+#' y-indexed efficient influence function (see companion paper, Section 5.1).
 #'
 #' The function reuses the trained engression conditional-distribution model and
 #' the Riesz density-ratio nuisances from a fitted \code{dma_result}.  For each
