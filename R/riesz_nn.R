@@ -34,7 +34,7 @@ nn_riesz_representer <- function(train,
 	for (epoch in 1:epochs) {
 		coro::loop(for (b in train_dl) {
 			w <- if (is.numeric(weights)) weights else weights[b$idx]
-			loss <- (model(b$data)$pow(2) - (2 * w * .f(model, b)))$mean(dtype = torch::torch_float())
+			loss <- .riesz_loss(model(b$data), .f(model, b), w)
 
 			optimizer$zero_grad()
 			loss$backward()
@@ -46,4 +46,9 @@ nn_riesz_representer <- function(train,
 
 	model$eval()
 	model
+}
+
+# Each row contributes one prediction, one shifted prediction and one weight.
+.riesz_loss <- function(prediction, shifted, weight) {
+    (prediction$flatten()$pow(2) - 2 * weight * shifted$flatten())$mean(dtype = torch::torch_float())
 }
