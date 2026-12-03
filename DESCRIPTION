@@ -39,6 +39,7 @@ Suggests:
     praise,
     Rsymphony,
     crumble,
+    mma,
     ggplot2,
     knitr,
     rmarkdown
