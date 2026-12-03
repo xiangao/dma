@@ -1,4 +1,4 @@
 library(testthat)
 library(dmaR)
 
-test_check("dma")
+test_check("dmaR")
