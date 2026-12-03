@@ -7,7 +7,9 @@
 #' @param ... Additional arguments (ignored).
 #'
 #' @return A data.frame with columns: term, estimate, std.error, conf.low, conf.high.
-#' @export
+#' @importFrom generics tidy
+#' @exportS3Method generics::tidy
+#' @export tidy.dma_result
 tidy.dma_result <- function(x, ...) {
 	rows <- lapply(names(x$estimates), function(nm) {
 		est <- x$estimates[[nm]]

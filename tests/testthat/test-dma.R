@@ -88,7 +88,7 @@ test_that("tidy returns a data.frame with correct columns", {
     control = dmaR::dma_control(crossfit_folds = 1L, num_epochs = 1L, riesz_epochs = 1L)
   )
 
-  td <- dmaR:::tidy.dma_result(result)
+  td <- generics::tidy(result)
   expect_true(is.data.frame(td))
   expect_true(all(c("term", "estimate", "std.error", "conf.low", "conf.high") %in% names(td)))
 })

@@ -151,7 +151,7 @@ tidy_crumble_n <- data.frame(
   crumble_se = sapply(res_crumble_n$estimates, \(x) x@std_error)
 )
 
-tidy_enmed_n <- tidy(res_dma_n)
+tidy_enmed_n <- generics::tidy(res_dma_n)
 
 comparison_n <- merge(tidy_crumble_n, tidy_enmed_n[, c("term", "estimate", "std.error")],
                       by = "term", suffixes = c("_crumble", "_enmed"))
@@ -227,7 +227,7 @@ tidy_crumble_o <- data.frame(
   crumble_se = sapply(res_crumble_o$estimates, \(x) x@std_error)
 )
 
-tidy_enmed_o <- tidy(res_dma_o)
+tidy_enmed_o <- generics::tidy(res_dma_o)
 
 comparison_o <- merge(tidy_crumble_o, tidy_enmed_o[, c("term", "estimate", "std.error")],
                       by = "term", suffixes = c("_crumble", "_enmed"))
@@ -377,7 +377,7 @@ data.frame(
 
 ```{r estimated-point-estimates}
 # Point estimates from the dma model
-tidy(res_fit)
+generics::tidy(res_fit)
 ```
 
 Unlike the no-direct-effect DGP in the *distributional-mediation* vignette, here all three counterfactual distributions are distinct: $Y(1, M(0))$ (purple) sits between control and treated, reflecting the direct effect of $A$ on $Y$ while holding $M$ at its control distribution. The NDE shifts from blue to purple; the NIE shifts from purple to red.
@@ -405,7 +405,7 @@ for (b in 1:B) {
     covar = "W", d0 = function(data, trt) 0, d1 = function(data, trt) 1,
     effect = "N", control = ctrl)
 
-  td <- tidy(res)
+  td <- generics::tidy(res)
   td$rep <- b
   results <- rbind(results, td)
 }
