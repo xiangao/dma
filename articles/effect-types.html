@@ -471,12 +471,7 @@ cascade.</p>
 </tr>
 </tbody>
 </table>
-<p>Both packages agree on the qualitative story: a small, insignificant
-direct effect and a large, significant indirect effect. Point estimates
-differ modestly — expected since engression (distributional regression)
-and mlr3superlearner (ensemble of classical learners) are fundamentally
-different learning strategies, and both runs use only 1 cross-fitting
-fold.</p>
+<p>We get a small direct effect and can’t reject zero with either package. We get a large and significant indirect effect with both. Should we expect exactly the same estimates? We used distributional regression in engression and an ensemble of conventional learners in mlr3superlearner. In both cases we used only 1 fold for cross-fitting.</p>
 </div>
 <div id="organic-effects" class="section level2">
 <h2>Organic Effects</h2>
@@ -700,13 +695,7 @@ confounders</li>
 </tr>
 </tbody>
 </table>
-<p>The dominant pathway (A → M → Y) is consistent across both packages.
-The finer decomposition shows more variation between learners, which is
-expected — the RT decomposition involves the most nuisance parameters
-(both natural and randomized cascades), so differences in the outcome
-regression learner compound through more levels. Both packages agree
-that the A → M → Y path is by far the largest and most significant
-component.</p>
+<p>Which path accounts for most of the effect? In both calculations it’s A → M → Y. It also has by far the strongest statistical evidence. When we look at the smaller pieces we see more variation across learners. For RT we have to estimate more nuisance functions than for any of the other decompositions. We do both the natural and randomized sequences of regressions. A difference early in the sequence can affect every subsequent fit.</p>
 </div>
 <div id="summary" class="section level2">
 <h2>Summary</h2>
@@ -821,10 +810,7 @@ single cross-fitting fold.</p>
 </div>
 <div id="distributional-view-oracle-potential-outcomes" class="section level2">
 <h2>Distributional View: Oracle Potential Outcomes</h2>
-<p>The weight_behavior results above are point estimates from real data.
-To illustrate what each effect type captures <em>distributionally</em>,
-we simulate from a DGP with a mediator-outcome confounder (Z) where all
-potential outcomes are known.</p>
+<p>In weight_behavior we had real data and reported point estimates. Now let’s generate our own observations with a variable Z affecting both the mediator and the outcome. Since we know all the potential outcomes we can see just which distribution we get with each effect.</p>
 <p><strong>DGP</strong>: <span class="math inline">\(W \sim
 N(0,1)\)</span>, <span class="math inline">\(A \in \{0,1\}\)</span>
 equiprobable, <span class="math inline">\(Z = 0.3A + 0.4W +
@@ -1011,11 +997,7 @@ at the cost of a weaker decomposition.</p>
 <span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; 1    RDE 0.800</span></span>
 <span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; 2    RIE 0.462</span></span>
 <span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt; 3    ATE 1.262</span></span></code></pre></div>
-<p>The randomized mediator (drawn from the population distribution)
-washes out individual-level confounding between M and Z, which is why
-the RI distributions (solid colors) differ slightly from the natural
-ones. The gray line shows the individual-level Y(1,M(1)) for
-comparison.</p>
+<p>In gray we have the distribution of the individual values Y(1,M(1)). What if we draw the mediator from the population? We break the individual association with Z. This accounts for the small differences between the RI distributions in solid colors and the natural ones.</p>
 </div>
 <div id="recanting-twins-rt" class="section level3">
 <h3>Recanting Twins (RT)</h3>
@@ -1101,10 +1083,8 @@ confounder channels:</p>
 because of the <span class="math inline">\(M^2\)</span> non-linearity —
 this is precisely what distributional mediation reveals that mean-only
 decompositions miss.</p>
-<p>Note that the RT pathway decomposition does not generally sum exactly
-to the ATE — the remainder is attributed to the <strong>intermediate
-confounding</strong> term, which captures the interaction between the Z
-and M channels.</p>
+<p>Do we get the ATE if we add the four RT effects? In general we still have a term for <strong>intermediate
+confounding</strong> due to the interaction of the Z and M channels.</p>
 </div>
 </div>
 <div id="references" class="section level2">
