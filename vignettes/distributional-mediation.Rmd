@@ -24,9 +24,8 @@ knitr::opts_chunk$set(
 
 ## Why look beyond the mean?
 
-Traditional mediation analysis often decomposes the average treatment effect
-into a natural direct effect and a natural indirect effect. That is useful, but
-it only describes an average.
+Suppose we know the average treatment effect and have split it into the natural direct and
+indirect effects. What have we learned about the tails of the distribution?
 
 A mechanism can change the spread or the tails of the outcome distribution even
 when the mean effect is small. Here I use `engression` to estimate the
@@ -34,7 +33,9 @@ counterfactual distribution $P(Y | do(A=d))$, not only its mean.
 
 ## Simulation: The Multi-Modal Response
 
-Consider a scenario where a treatment affects an outcome through a mediator that has a non-linear, squaring effect. Standard linear models or even non-linear mean models might capture the average shift but miss that the treatment introduces extreme values or multi-modality.
+Say the outcome depends on the square of the mediator. We might get the mean change right
+with a linear regression or a more flexible regression for the mean. We could still miss a
+second mode or some large values due to treatment.
 
 ### Data Generating Process
 
@@ -205,8 +206,8 @@ In this DGP with no direct effect ($Y = M^2 + W + \epsilon$):
 - **Y(1, M(1))** shifts right with a heavier tail — the entire effect operates through $M$, changing the **shape** of the outcome distribution, not just its mean.
 - The weighted density (dashed) recovers all three counterfactual distributions from the observed data using the Riesz representer cascade, including the cross-world $Y(1, M(0))$ that cannot be obtained by simple treatment shifting.
 
-The mean effect is still there, but the density plot shows where the probability
-mass moves.
+From the means we know how far the average moved. From the densities we can also see which
+values became more or less likely.
 
 ## Summary
 

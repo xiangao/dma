@@ -15,6 +15,6 @@ tidy.dma_result(x, ...)
 A data.frame with columns: term, estimate, std.error, conf.low, conf.high.
 }
 \description{
-Extract estimates, standard errors, and confidence intervals from
-a dma_result object into a tidy data frame.
+Suppose we have a dma_result and want to make a table. We can put the
+estimates, standard errors and confidence intervals in a tidy data frame.
 }

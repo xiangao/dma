@@ -342,11 +342,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <div id="beyond-the-mean-why-distributional-mediation" class="section level2">
 <h2>Beyond the Mean: Why Distributional Mediation?</h2>
-<p>Traditional mediation analysis focuses on decomposing the
-<strong>Average Treatment Effect (ATE)</strong> into the <strong>Natural
-Direct Effect (NDE)</strong> and the <strong>Natural Indirect Effect
-(NIE)</strong>. While these provide a useful summary, they only describe
-the “center” of the causal response.</p>
+<p>Suppose we know the average treatment effect and have split it into the natural direct and indirect effects. What have we learned about the tails of the distribution?</p>
 <p>Causal mechanisms often shift the <strong>shape</strong>,
 <strong>variance</strong>, or <strong>modality</strong> of an outcome
 without necessarily shifting its mean. Energy Regression
@@ -356,10 +352,7 @@ us a much richer picture of the causal process.</p>
 </div>
 <div id="simulation-the-multi-modal-response" class="section level2">
 <h2>Simulation: The Multi-Modal Response</h2>
-<p>Consider a scenario where a treatment affects an outcome through a
-mediator that has a non-linear, squaring effect. Standard linear models
-or even non-linear mean models might capture the average shift but miss
-that the treatment introduces extreme values or multi-modality.</p>
+<p>Say the outcome depends on the square of the mediator. We might get the mean change right with a linear regression or a more flexible regression for the mean. We could still miss a second mode or some large values due to treatment.</p>
 <div id="data-generating-process" class="section level3">
 <h3>Data Generating Process</h3>
 <ul>
@@ -568,10 +561,7 @@ cascade, including the cross-world <span class="math inline">\(Y(1,
 M(0))\)</span> that cannot be obtained by simple treatment
 shifting.</li>
 </ul>
-<p>Traditional methods report the average shift (NIE), but
-<code>dma</code> lets you see how the entire probability mass of the
-outcome moves — invaluable for understanding treatment mechanisms in
-non-linear systems.</p>
+<p>From the means we know how far the average moved. From the densities in <code>dma</code> we can also see which values became more or less likely.</p>
 </div>
 </div>
 <div id="summary" class="section level2">

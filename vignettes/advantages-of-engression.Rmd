@@ -87,7 +87,7 @@ print_decomposition <- function(Y00, Y11, Y10, Y01) {
 
 ## 1. The Bimodal Mediator Challenge
 
-In many settings, a behavior (the mediator) is bimodal: individuals are either "high" or "low," but rarely at the average.
+Suppose most people have either a “high” or a “low” value for the behavior we use as a mediator. We have two modes. We may have hardly anybody at the mean.
 
 **Scenario**:
 
@@ -164,7 +164,7 @@ plot_po_distributions(Y00, Y11, Y10, Y01,
 
 ## 2. Heteroskedasticity (Variance as Signal)
 
-Treatment often changes the **variance** or **spread** of a behavior without shifting its mean.
+We could move the two groups further apart with treatment and get a larger **variance** with exactly the same mean.
 
 **Scenario**:
 
@@ -234,7 +234,7 @@ plot_po_distributions(Y00, Y11, Y10, Y01,
 
 ## 3. Robustness to Heavy-Tailed Noise (Outliers)
 
-Energy regression is more robust to extreme outliers than standard mean squared error.
+If one observation is way off, squaring the error gives it a lot of weight. Energy regression is less sensitive to such observations.
 
 **Scenario**:
 
@@ -310,7 +310,7 @@ plot_po_distributions(Y00, Y11, Y10, Y01,
 
 ## 4. Extreme Treatment Shifts (Extrapolation)
 
-Engression maintains the structural relationship of the data better than many ML learners when shifting far outside the training range.
+In the example we shift well beyond the range we used to fit the model. Engression preserves more of the original relationship than many of the other learners.
 
 **Scenario**: Shift $A$ by +5 units (standard deviation is 1).
 

@@ -372,8 +372,7 @@ center.</p>
 </div>
 <div id="the-bimodal-mediator-challenge" class="section level2">
 <h2>1. The Bimodal Mediator Challenge</h2>
-<p>In many settings, a behavior (the mediator) is bimodal: individuals
-are either “high” or “low,” but rarely at the average.</p>
+<p>Suppose most people have either a “high” or a “low” value for the behavior we use as a mediator. We have two modes. We may have hardly anybody at the mean.</p>
 <p><strong>Scenario</strong>:</p>
 <ul>
 <li><span class="math inline">\(A=0 \implies M \sim N(0,
@@ -488,8 +487,7 @@ a heavy right tail from <span class="math inline">\(M^2 \approx
 </div>
 <div id="heteroskedasticity-variance-as-signal" class="section level2">
 <h2>2. Heteroskedasticity (Variance as Signal)</h2>
-<p>Treatment often changes the <strong>variance</strong> or
-<strong>spread</strong> of a behavior without shifting its mean.</p>
+<p>We could move the two groups further apart with treatment and get a larger <strong>variance</strong> with exactly the same mean.</p>
 <p><strong>Scenario</strong>:</p>
 <ul>
 <li><span class="math inline">\(M|A=0 \sim N(0, 1^2)\)</span>, <span class="math inline">\(M|A=1 \sim N(0, 3^2)\)</span></li>
@@ -588,8 +586,7 @@ cannot detect this.</p>
 </div>
 <div id="robustness-to-heavy-tailed-noise-outliers" class="section level2">
 <h2>3. Robustness to Heavy-Tailed Noise (Outliers)</h2>
-<p>Energy regression is more robust to extreme outliers than standard
-mean squared error.</p>
+<p>If one observation is way off, squaring the error gives it a lot of weight. Energy regression is less sensitive to such observations.</p>
 <p><strong>Scenario</strong>:</p>
 <ul>
 <li>Confounder <span class="math inline">\(W \sim \text{Cauchy}(0,
@@ -697,8 +694,7 @@ this linear case well.</p>
 </div>
 <div id="extreme-treatment-shifts-extrapolation" class="section level2">
 <h2>4. Extreme Treatment Shifts (Extrapolation)</h2>
-<p>Engression maintains the structural relationship of the data better
-than many ML learners when shifting far outside the training range.</p>
+<p>In the example we shift well beyond the range we used to fit the model. Engression preserves more of the original relationship than many of the other learners.</p>
 <p><strong>Scenario</strong>: Shift <span class="math inline">\(A\)</span> by +5 units (standard deviation is
 1).</p>
 <ul>

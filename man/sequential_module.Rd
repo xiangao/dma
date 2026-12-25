@@ -14,9 +14,10 @@ sequential_module(layers = 1, hidden = 20, dropout = 0.1)
 \item{dropout}{[numeric(1)]\cr Dropout rate.}
 }
 \value{
-A function that takes input dimension and returns a torch nn_module.
+What we get back is a function. Tell it how many inputs we have and
+  it gives us a torch nn_module.
 }
 \description{
-Creates a factory function that returns a sequential neural network module
-with the specified architecture. Used for Riesz representer estimation.
+Here we choose the architecture of the sequential network for fitting the
+Riesz representer.
 }

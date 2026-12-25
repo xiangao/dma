@@ -1,9 +1,9 @@
 #' Causal mediation analysis using energy regression
 #'
-#' Estimates common mediation causal effects using engression for outcome
-#' regressions and Riesz learning for density ratio estimation.
-#' Supports natural effects, organic effects, randomized interventional effects,
-#' and recanting twins decompositions.
+#' Say we want an indirect effect. Do we want the natural, organic or randomized
+#' interventional effect? We can estimate all three and also do the recanting
+#' twins decomposition. We use engression for the outcome regressions and Riesz
+#' learning for the density ratios.
 #'
 #' @param data [\code{data.frame}]\cr
 #'  A \code{data.frame} containing all necessary variables.

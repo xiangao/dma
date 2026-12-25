@@ -7,13 +7,12 @@ Authors@R:
            family = "Liu",
            role = c("aut", "cre"),
            email = "xiao.liu@example.com")
-Description: Implements causal mediation analysis using energy regression
-    (engression) for nuisance parameter estimation. Supports natural effects,
-    organic effects, randomized interventional effects, and recanting twins
-    decompositions. Interventions are specified using modified treatment policies.
-    Estimation follows the framework of Liu, Williams, Rudolph, and Diaz (2024)
-    with engression replacing traditional machine learning for outcome regressions
-    and engression-style neural networks for Riesz representer estimation.
+Description: How much of the effect goes through a given mediator? We can look at
+    natural, organic and randomized interventional effects and the recanting twins
+    decomposition. We specify the intervention by a modified treatment policy as
+    in Liu, Williams, Rudolph, and Diaz (2024). Here we use energy regression
+    (engression) to fit the outcome regressions and networks of the same form to
+    estimate the Riesz representers.
 License: MIT + file LICENSE
 URL: https://xiangao.github.io/dma/, https://github.com/xiangao/dma
 Encoding: UTF-8
